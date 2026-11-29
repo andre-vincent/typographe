@@ -46,7 +46,7 @@ Selon l'époque et la version utilisée (notamment à partir de Frontier 4 et 5)
 
 ### Automatisation et syndication en arrière-plan
 
-Frontier utilisait des tâches planifiées (*agents* en arrière-plan) pour mettre à jour les sites en continu. C'est précisément cette capacité d'automatisation qui a permis à Dave Winer de concevoir et de populariser les protocoles d'API web (**XML-RPC**) ainsi que les premiers flux de syndication.
+Frontier utilisait des tâches planifiées (*agents* en arrière-plan) pour mettre à jour les sites en continu. C'est précisément cette capacité d'automatisation qui a permis à Dave Winer de concevoir et de populariser les protocoles d'API web (XML-RPC) ainsi que les premiers flux de syndication.
 
 ## 2. Le rôle de Frontier dans le développement du format RSS
 
