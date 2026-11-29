@@ -106,3 +106,60 @@ Plus de 25 ans après sa création, le format OPML reste omniprésent dès qu'il
 ## Conclusion
 
 De sa base de données objet sur Macintosh jusqu'à l'invention des balises `<enclosure>` et `<outline>`, **UserLand Frontier** a posé les briques fondamentales de la publication décentralisée. À l'heure où les générateurs de sites statiques modernes (comme Astro) et le web indépendant connaissent un regain d'intérêt, l'héritage technique de Frontier — séparation stricte du contenu et de la présentation, génération statique, syndication ouverte via RSS et portabilité des abonnements via OPML — demeure plus pertinent que jamais.
+
+## 4. L'enjeu de l'internationalisation : langues, encodage et bataille des dates
+
+Si Frontier a posé les bases techniques de la syndication web, le déploiement mondial du RSS a rapidement révélé un biais culturel et technique : sa forte dépendance à la langue anglaise.
+
+### Les premiers pas vers le multilinguisme dans RSS 0.91
+
+Alors que la toute première version (**RSS 0.90**, mars 1999) imposait l'encodage US-ASCII et ne permettait pas de déclarer la langue d'un site, **RSS 0.91** (juillet 1999) a introduit deux avancées essentielles pour la diffusion internationale :
+
+* **La balise `<language>` :** Elle permet désormais d'indiquer explicitement la langue du flux à l'aide des codes normalisés (ex. : `fr`, `fr-ca`, `en-us`, `es`).
+* **L'abandon de l'ASCII strict :** L'autorisation d'utiliser des encodages XML standards comme **UTF-8** ou `ISO-8859-1` dans l'en-tête du document a enfin permis d'afficher correctement les accents et les alphabets non latins.
+
+### Le verrou anglophone des dates : RFC 822 contre ISO 8601
+
+Malgré ces progrès, un obstacle majeur subsistait : le format des dates. Dans **RSS 0.91** puis **RSS 2.0** (2002), Dave Winer a imposé l'usage de la norme **RFC 822** (héritée des courriels de 1982) pour la balise `<pubDate>`, par exemple : `Sun, 29 Nov 2026 14:00:00 -0500`.
+
+Ce format exigeait que le jour et le mois soient abrégés **strictement en anglais**. Pourquoi Dave Winer s'est-il entêté à maintenir cette contrainte dans RSS 2.0 ?
+
+1. **Le dogme de la rétrocompatibilité :** Modifier `<pubDate>` vers un format numérique aurait fait planter tous les agrégateurs existants conçus pour RSS 0.91.
+2. **Une vision anglo-centrée du protocole :** Aux yeux de Winer, les balises XML relevaient de la plomberie informatique destinée aux machines, déjà équipées pour lire les en-têtes HTTP et courriels en anglais.
+3. **La « guerre des formats » :** Adopter la date internationale ISO 8601 aurait donné raison à ses rivaux du W3C qui venaient de lancer **RSS 1.0** (basé sur RDF) avec la balise `<dc:date>`.
+
+Plutôt que de modifier le cœur de RSS 2.0 — qu'il a volontairement gelé en 2002 — Winer a renvoyé les développeurs internationaux vers les espaces de noms XML (*namespaces*), ouvrant la voie à deux stratégies radicalement opposées chez les éditeurs de CMS, avant que le standard concurrent **Atom** (2005) n'impose définitivement la norme numérique **RFC 3339 / ISO 8601** (`2026-11-29T19:00:00Z`).
+
+### Deux philosophies face aux dates : WordPress contre SPIP
+
+Pour gérer le multilinguisme tout en générant du RSS 2.0, les deux grands CMS de l'époque ont choisi des voies opposées :
+
+* **Le pragmatisme de WordPress (`/feed`) :** Fidèle à la lettre de la spécification RSS 2.0, WordPress conserve uniquement `<pubDate>`. Pour éviter qu'une installation française ou japonaise ne génère une date invalide (comme `Dim, 29 Nov...`), son code interne désactive volontairement la traduction (`\$translate = false`) lors de la génération du flux afin de forcer l'anglais technique quel que soit le pays.
+* **Le choix de la neutralité avec SPIP (`backend.html`) :** Le CMS libre français a fait le choix inverse en refusant d'imposer l'anglais dans ses fichiers XML. SPIP a écarté `<pubDate>` de son squelette par défaut au profit de la balise Dublin Core **`<dc:date>`** formatée selon la norme universelle **ISO 8601**, complétée par la déclaration `xml:lang` et l'encodage UTF-8 natif.
+
+| Critère | UserLand Frontier (1999–2002) | WordPress (`/feed`) | SPIP (`backend.html`) |
+| :--- | :--- | :--- | :--- |
+| **Format par défaut** | RSS 0.91 puis RSS 2.0 | RSS 2.0 (Atom sur `/feed/atom`) | RSS 2.0 |
+| **Balise de date** | `<pubDate>` | `<pubDate>` uniquement | `<dc:date>` (pas de `<pubDate>`) |
+| **Format de date** | RFC 822 (anglais) | RFC 822 (anglais forcé) | ISO 8601 (`AAAA-MM-JJTHH:MM:SSZ`) |
+| **Approche multilingue** | Ajout de `<language>` et UTF-8 | Respect strict de RSS 2.0 en forçant l'anglais | Contournement via Dublin Core pour rester neutre |
+
+## Ma contribution au développement du format RSS
+
+Au-delà de mon intérêt pour l'architecture pionnière de UserLand Frontier sur Macintosh, j'ai eu l'occasion de participer directement à cette histoire au milieu des années 2000 au sein de la communauté francophone du logiciel libre **SPIP**, en contribuant à la modernisation de son moteur de syndication et à l'adoption de standards internationaux.
+
+### L'impulsion pour passer de RSS 0.91 à RSS 2.0 (2005)
+
+En 2005, alors que SPIP utilisait encore par défaut un flux **RSS 0.91** vieillissant (`backend.php3`), j'ai publié sur **SPIP-Contrib** des squelettes alternatifs accompagnés d'un guide technique détaillé (*« Syndication - RSS 2.0 et OPML »*) afin de proposer le basculement vers **RSS 2.0** et l'exportation **OPML**.
+
+Cette proposition a alimenté les échanges au sein de la communauté et a servi de base aux discussions qui ont abouti à l'intégration native de RSS 2.0 dans **SPIP 1.9** (via les squelettes officiels `backend.html` et `backend-breves.html`). Plusieurs acteurs du web francophone, tels que le collectif des Médecins Maîtres-Toile dans leur plaidoyer *« Abandonnons RSS 0.91 ! »* en septembre 2005, se sont d'ailleurs appuyés sur mes squelettes et mes recommandations pour encourager cette transition.
+
+### La défense du format international `<dc:date>` face à `<pubDate>`
+
+Dans ma documentation technique (*« Syndication - RSS 2.0 et OPML »*), je me suis attaché à formaliser les raisons pour lesquelles le format **Dublin Core (`<dc:date>`)**, alimenté par le filtre interne `[(#DATE|date_iso)]`, devait prévaloir dans SPIP sur la balise `<pubDate>` (ou `<date>`) :
+
+* **Le respect des règles de non-redondance XML :** Je rappelais la règle stricte des spécifications et validateurs de syndication stipulant qu'un élément ne doit jamais contenir simultanément deux balises de date concurrentes (*« An item must not include both date and dc:date »*).
+* **L'adéquation native avec le moteur multilingue de SPIP :** Le format numérique **ISO 8601** porté par `<dc:date>` correspondait exactement à ce que le moteur interne de SPIP filtrait déjà de manière fiable, permettant d'éviter les écueils de localisation liés aux dates anglophones RFC 822 (`<pubDate>`) sur des sites francophones et multilingues.
+* **L'accompagnement vers la standardisation (2007) :** Lorsque l'équipe de développement de SPIP a officiellement intégré cette architecture (RSS 2.0 combiné à `<dc:date>`) dans le cœur du CMS avec la branche 1.9.2, j'ai mis à jour mes contributions en août 2007 pour accompagner cette évolution devenue native, tout en continuant de maintenir mes squelettes complémentaires, notamment un squelette OPML dédié à l'exportation de listes de flux RSS.
+
+
