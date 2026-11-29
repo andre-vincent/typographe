@@ -1,4 +1,7 @@
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
+import { experimental_AstroContainer as AstroContainer } from "astro/container";
+import { loadRenderers } from "astro:container";
+import { getContainerRenderer as getMDXRenderer } from "@astrojs/mdx";
 import { siteConfig } from "@/config/site";
 import { postHref, visiblePosts } from "@/lib/posts";
 
@@ -10,28 +13,63 @@ const escapeXml = (value: string) =>
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&apos;");
 
+function makeUrlsAbsolute(html: string, siteUrl: string) {
+  const base = siteUrl.replace(/\/$/, "");
+  return html.replace(
+    /(href|src)=["'](\/[^"']*)["']/g,
+    (_, attr, path) => `${attr}="${base}${path}"`
+  );
+}
+
 export async function GET() {
+  const container = await AstroContainer.create({
+    renderers: await loadRenderers([getMDXRenderer()]),
+  });
+
   const posts = visiblePosts(await getCollection("posts")).slice(0, 20);
-  const items = posts
-    .map((post) => {
-      const url = new URL(postHref(post), siteConfig.siteUrl).toString();
-      return `<item>
-  <title>${escapeXml(post.data.title)}</title>
+  const feedUrl = escapeXml(new URL("/rss.xml", siteConfig.siteUrl).toString());
+
+  const items = (
+    await Promise.all(
+      posts.map(async (post) => {
+        const { Content, remarkPluginFrontmatter } = await render(post);
+        const rawHtml = await container.renderToString(Content);
+
+        // Conversion des URLs relatives en URLs absolues + protection CDATA
+        const cleanHtml = makeUrlsAbsolute(rawHtml, siteConfig.siteUrl).replace(
+          /\]\]>/g,
+          "]]]]><![CDATA[>"
+        );
+
+        // Récupère le titre et l'extrait traités par remark-french-typo.js
+        const title = remarkPluginFrontmatter?.title ?? post.data.title;
+        const excerpt = remarkPluginFrontmatter?.excerpt ?? post.data.excerpt;
+        const url = escapeXml(new URL(postHref(post), siteConfig.siteUrl).toString());
+
+        return `<item>
+  <title>${escapeXml(title)}</title>
   <link>${url}</link>
   <guid>${url}</guid>
   <pubDate>${post.data.date.toUTCString()}</pubDate>
-  <description>${escapeXml(post.data.excerpt)}</description>
+  <dc:date>${post.data.date.toISOString()}</dc:date>
+  <description>${escapeXml(excerpt)}</description>
+  <content:encoded><![CDATA[${cleanHtml}]]></content:encoded>
 </item>`;
-    })
-    .join("\n");
+      })
+    )
+  ).join("\n");
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0"
+  xmlns:dc="http://purl.org"
+  xmlns:atom="http://w3.org"
+  xmlns:content="http://purl.org">
 <channel>
   <title>${escapeXml(siteConfig.name)}</title>
-  <link>${siteConfig.siteUrl}</link>
+  <link>${escapeXml(siteConfig.siteUrl)}</link>
   <description>${escapeXml(siteConfig.description)}</description>
   <language>${escapeXml(siteConfig.language)}</language>
+  <atom:link href="${feedUrl}" rel="self" type="application/rss+xml" />
 ${items}
 </channel>
 </rss>`;
