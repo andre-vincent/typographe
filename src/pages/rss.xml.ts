@@ -35,16 +35,26 @@ export async function GET() {
         const { Content, remarkPluginFrontmatter } = await render(post);
         const rawHtml = await container.renderToString(Content);
 
-        // Conversion des URLs relatives en URLs absolues + protection CDATA
         const cleanHtml = makeUrlsAbsolute(rawHtml, siteConfig.siteUrl).replace(
           /\]\]>/g,
           "]]]]><![CDATA[>"
         );
 
-        // Récupère le titre et l'extrait traités par remark-french-typo.js
         const title = remarkPluginFrontmatter?.title ?? post.data.title;
         const excerpt = remarkPluginFrontmatter?.excerpt ?? post.data.excerpt;
+        const author = post.data.author ?? siteConfig.name;
         const url = escapeXml(new URL(postHref(post), siteConfig.siteUrl).toString());
+
+        // Normalisation de post.data.category (chaîne unique, tableau ou vide)
+        const rawCategories = post.data.category
+          ? Array.isArray(post.data.category)
+            ? post.data.category
+            : [post.data.category]
+          : [];
+
+        const categoriesXml = rawCategories
+          .map((cat) => `\n  <category>${escapeXml(String(cat))}</category>`)
+          .join("");
 
         return `<item>
   <title>${escapeXml(title)}</title>
@@ -52,6 +62,7 @@ export async function GET() {
   <guid>${url}</guid>
   <pubDate>${post.data.date.toUTCString()}</pubDate>
   <dc:date>${post.data.date.toISOString()}</dc:date>
+  <dc:creator>${escapeXml(author)}</dc:creator>${categoriesXml}
   <description>${escapeXml(excerpt)}</description>
   <content:encoded><![CDATA[${cleanHtml}]]></content:encoded>
 </item>`;
