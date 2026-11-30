@@ -13,9 +13,15 @@ author:
 featured: false
 draft: false
 ---
-> Article en construction. Titre non définitif. 
+> Article en construction. Titre non définitif. Vérification des liens dans les notes de bas page (pointer vers l’article spécifique plutôt que la page d’accueil du site).
 >
-> Positionnements contradictoires des centrales et grands syndicats. Actions et mobilisations du courant antimilitarisaton en liens avec les mouvements pacifistes, sociaux, autochtones et de soutien à la Palestine. Justifications du courant «pragmatique». Unité face aux aspects antisyndical de C-39. Contradictions via les investissements des fonds de travailleurs dans le complexe militaro-industriel.
+> Contenu
+>
+> - Positionnements contradictoires des centrales et grands syndicats. 
+> - Actions et mobilisations du courant antimilitarisaton en liens avec les mouvements pacifistes, sociaux, autochtones et de soutien à la Palestine. 
+> - Justifications du courant «pragmatique». 
+> - Unité face aux aspects antisyndical de C-39. 
+> - Contradictions via les investissements des fonds de travailleurs dans le complexe militaro-industriel.
 
 Le tournant sécuritaire et militaire imposé par le gouvernement de Mark Carney depuis juin 2025 place le mouvement syndical québécois et canadien devant une contradiction historique. Entre la défense des services publics menacés d’austérité, la tentation du keynésianisme militaire pour sauver des emplois industriels et l’émergence d’un pôle syndical résolument antimilitariste, les organisations ouvrières déploient des stratégies divergentes qui révèlent les fractures idéologiques de la classe ouvrière au pays.
 
