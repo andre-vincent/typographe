@@ -1,12 +1,12 @@
 import { getCollection, render } from "astro:content";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { loadRenderers } from "astro:container";
-import { getContainerRenderer as getMDXRenderer } from "@astrojs/mdx";
+import { getContainerRenderer as getMDXRenderer } from "@astrojs/mdx/container-renderer";
 import { siteConfig } from "@/config/site";
 import { postHref, visiblePosts } from "@/lib/posts";
 
-const escapeXml = (value: string) =>
-  value
+const escapeXml = (value: unknown): string =>
+  String(value ?? "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
@@ -42,27 +42,22 @@ export async function GET() {
 
         const title = remarkPluginFrontmatter?.title ?? post.data.title;
         const excerpt = remarkPluginFrontmatter?.excerpt ?? post.data.excerpt;
-        const author = post.data.author ?? siteConfig.name;
+        const author = post.data.author?.name ?? siteConfig.name;
+        const updatedXml = post.data.updatedDate
+          ? `\n  <dcterms:modified>${post.data.updatedDate.toISOString()}</dcterms:modified>`
+          : "";
+        const categoryXml = post.data.category
+          ? `\n  <category>${escapeXml(post.data.category)}</category>`
+          : "";
         const url = escapeXml(new URL(postHref(post), siteConfig.siteUrl).toString());
-
-        // Normalisation de post.data.category (chaîne unique, tableau ou vide)
-        const rawCategories = post.data.category
-          ? Array.isArray(post.data.category)
-            ? post.data.category
-            : [post.data.category]
-          : [];
-
-        const categoriesXml = rawCategories
-          .map((cat) => `\n  <category>${escapeXml(String(cat))}</category>`)
-          .join("");
 
         return `<item>
   <title>${escapeXml(title)}</title>
   <link>${url}</link>
   <guid>${url}</guid>
   <pubDate>${post.data.date.toUTCString()}</pubDate>
-  <dc:date>${post.data.date.toISOString()}</dc:date>
-  <dc:creator>${escapeXml(author)}</dc:creator>${categoriesXml}
+  <dc:date>${post.data.date.toISOString()}</dc:date>${updatedXml}
+  <dc:creator>${escapeXml(author)}</dc:creator>${categoryXml}
   <description>${escapeXml(excerpt)}</description>
   <content:encoded><![CDATA[${cleanHtml}]]></content:encoded>
 </item>`;
@@ -73,6 +68,7 @@ export async function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"
   xmlns:dc="http://purl.org"
+  xmlns:dcterms="http://purl.org"
   xmlns:atom="http://w3.org"
   xmlns:content="http://purl.org">
 <channel>
