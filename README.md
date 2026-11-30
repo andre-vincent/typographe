@@ -141,7 +141,7 @@ shipping a broken page, and `category` must match an entry in
 Authors come from frontmatter too: posts sharing a `name` are grouped into an author archive
 automatically.
 
-## Routes
+## Routes (à traduire)
 
 | Route                                                           | Page                           |
 | --------------------------------------------------------------- | ------------------------------ |
@@ -158,6 +158,7 @@ automatically.
 ## Personnalisation
 
 Voir [PERSONNALISATION.md](./PERSONNALISATION.md) Pour les paramètres du site, la navigation, les catégories, les auteurs, le bulletin d'information et les formulaires de contact, la recherche, le mode de lecture, le mouvement, les jetons de thème, les polices et les icônes.
+
 ## Support
 
 Le modèle (thème) TYPOGRAPHE est gratuit et fourni en l’état. Les rapports de bogues et les questions sont les bienvenus en tant que problèmes ([issues](https://github.com/andre-vincent/typographe/issues)) GitHub. Le service après don, la conception personnalisée et le travail sur des fonctionnalités ne sont pas inclus.
@@ -177,11 +178,11 @@ MIT - gratuit pour les projets personnels et commerciaux. Voir [LICENSE](. /LICE
 - [x] Intégrer le script de correction typographique. (/src/plugins/)
 - [x] Optimiser les polices pour le français. (/src/fonts/src/) -> (/src/public/fonts/)
 - [x] Configurer pour l’édition via PagesCMS. (éditeur Markdown visuel)
-- [ ] Modifier le chemin des media dans configuration de PagesCMS /.pages.ts
+  - [ ] Modifier le chemin des media dans configuration de PagesCMS /.pages.ts
 - [ ] Meilleure gestion des auteurs/autrices : optionnel et multi-auteurs/autrices
 - [ ] Créer un composant ou items optionnels du Frontmatter pour les notes de lecture. (auteur, éditeur, nombre de pages, année de publication, ISBN, image couverture, etc.)
 - [ ] Ajouter Tags ou multi-catégories (sujets)
-- [ ] Modifier la page RSS. Ajouter auteur, category, texte complet de l’article, etc.
+- [x] Modifier la page RSS. Ajouter auteur, texte complet de l’article. (peut-être aussi : category, tags)
 - [ ] GROS CHANTIER
   - [ ] Reconstruire l’architecture HTML plus intrinsèque et sans classes (classless), DIV, SPAN et Media Query
   - [ ] Refaire complètement les styles, virer Tailwind, sans classes (ou strict minimum), voir PicoCSS, Blades CSS, mes autres expériences sur GitHub ou Codepen
