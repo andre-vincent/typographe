@@ -13,13 +13,7 @@ author:
 featured: false
 draft: false
 ---
-title: "Le mouvement syndical face au réarmement de l’ère Carney : entre résistance sociale et compromissions financières"
-
-description: "Analyse critique des positions des centrales et syndicats du Québec et du Canada face à la militarisation budgétaire d’Ottawa, aux mobilisations citoyennes et aux contradictions des fonds de travailleurs."
-
-
-
-**Le tournant sécuritaire et militaire imposé par le gouvernement de Mark Carney depuis juin 2025 place le mouvement syndical québécois et canadien devant une contradiction historique.** Entre la défense des services publics menacés d’austérité, la tentation du keynésianisme militaire pour sauver des emplois industriels et l’émergence d’un pôle syndical résolument antimilitariste, les organisations ouvrières déploient des stratégies divergentes qui révèlent les fractures idéologiques de la classe ouvrière au pays.
+Le tournant sécuritaire et militaire imposé par le gouvernement de Mark Carney depuis juin 2025 place le mouvement syndical québécois et canadien devant une contradiction historique. Entre la défense des services publics menacés d’austérité, la tentation du keynésianisme militaire pour sauver des emplois industriels et l’émergence d’un pôle syndical résolument antimilitariste, les organisations ouvrières déploient des stratégies divergentes qui révèlent les fractures idéologiques de la classe ouvrière au pays.
 
 ### L’architecture d’un réarmement sans mandat démocratique
 
