@@ -1,13 +1,17 @@
 ---
-title: "De la typographie traditionnelle à l'édition numérique libre"
-excerpt: "Retour sur mon parcours d'imprimeur militant dès les années 1970, de pionnier de la publication Web et du format RSS au Québec, d'ancien professeur d'infographie au Collège Ahuntsic et d'artisan du web libre."
+title: De la typographie traditionnelle à l'édition numérique libre
+excerpt: >-
+  Retour sur mon parcours d'imprimeur militant dès les années 1970, de pionnier
+  de la publication Web et du format RSS au Québec, d'ancien professeur
+  d'infographie au Collège Ahuntsic et d'artisan du web libre.
+category: Typographie
 date: 2026-11-14
-author: 
-  name: "André Vincent"
-  role: "Typographe, enseignant, syndicaliste"
-category: "Typographie"
+updatedDate: 2026-12-03
+author:
+  name: André Vincent
+  role: Typographe, enseignant, syndicaliste
 featured: true
-draft: false
+draft: true
 ---
 > Cette page est un exemple de biographie personnelle mise en évidence sur la page d’accueil par : featured: true
 
