@@ -21,7 +21,7 @@ En typographie soignée en français, les formes réduites des mots suivent des 
 L'utilisation des exposants (lettres supérieures) est la norme rigoureuse en presse écrite :
 
 - **M.** : Monsieur (pluriel : **MM.**) — *Attention : « Mr » est un anglicisme à bannir.*
-- **Mme** : Madame (pluriel : **Mmes**)
+- **Mme** ou M^me^: Madame (pluriel : **Mmes**)
 - **Mlle** : Mademoiselle (pluriel : **Mlles**)
 - **Mgr** : Monseigneur
 
