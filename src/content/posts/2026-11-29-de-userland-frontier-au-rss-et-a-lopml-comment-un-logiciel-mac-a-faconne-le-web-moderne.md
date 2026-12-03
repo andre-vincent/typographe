@@ -1,18 +1,19 @@
 ---
 title: De UserLand Frontier au RSS et à l'OPML
-excerpt: Comment un logiciel Mac a façonné le Web moderne. Retour sur
-  l'architecture pionnière de UserLand Frontier sur Mac dans les années 1990 et
-  son rôle décisif dans l'invention des blogs, du format RSS, du podcasting et
-  de l'OPML.
+excerpt: >-
+  Comment un logiciel Mac a façonné le Web moderne. Retour sur l'architecture
+  pionnière de UserLand Frontier sur Mac dans les années 1990 et son rôle
+  décisif dans l'invention des blogs, du format RSS, du podcasting et de l'OPML.
 category: Design Web
 date: 2026-11-29
 updatedDate: 2026-11-29
 author:
   name: Camille
-  role: Pseudo pour écriture généré par IA assisté par l’éditeur de ce site pour
-    fin de démonstration des capacités de ce modèle template)
+  role: >-
+    Pseudo pour écriture généré par IA assisté par l’éditeur de ce site pour fin
+    de démonstration des capacités de ce modèle template)
 featured: false
-draft: false
+draft: true
 ---
 Dans les années 1990 et au début des années 2000, bien avant l'avènement des gestionnaires de contenu modernes et des générateurs de sites statiques, **UserLand Frontier** s'est imposé sur Macintosh comme un laboratoire d'innovation exceptionnel. 
 
