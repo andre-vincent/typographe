@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Sous-échantillonnage des polices en WOFF2.
+Sous-échantillonnage des polices en WOFF2 pour la typographie soignée en français.
 
 - Conserve les caractères de la liste Unicode.
 - Demande la conservation de toutes les fonctionnalités OpenType.
