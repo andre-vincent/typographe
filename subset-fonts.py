@@ -49,6 +49,9 @@ UNICODES_LIST = ",".join([
     "U+0178",
     "U+1E9E",
 
+    # Signes diacritiques combinatoires
+    "U+0300-036F",
+
     # Ponctuation et symboles
     "U+00A1",
     "U+00BF",
