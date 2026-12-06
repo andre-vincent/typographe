@@ -1,0 +1,27 @@
+---
+title: Comparatif GitHub vs GitLab pour Cloudflare Pages
+excerpt: >-
+  Différences, limitations et avantages entre GitHub et GitLab pour déployer un
+  site statique Astro sur Cloudflare Pages
+category: Design Web
+date: 2026-11-10
+updatedDate: 2026-11-11
+author:
+  name: André Vincent
+  role: Webmestre de ce site. Typographe, enseignant, militant syndical et politique
+featured: false
+draft: true
+---
+
+| Critère | GitHub *(via Cloudflare Pages)* | GitLab *(via Cloudflare Pages)* | Codeberg *(hébergement direct Codeberg Pages)* | Avantages / Impact pour votre projet |
+| :---------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Interface en français** | **Non** (anglais uniquement). | **Oui** (configurable dans le compte). | **Oui** (propulsé par Forgejo, traduit en français). | **Avantage GitLab &amp; Codeberg :** interface francophone native pour gérer vos dépôts. |
+| **CMS (Sveltia, Pages CMS)** | **Sveltia : Oui**<br>**PagesCMS :** Oui | **Sveltia :** Oui<br>**PagesCMS :** Non |  | **Sveltia :** Oui<br>**PagesCMS :** Non |
+| **Nombre d’articles (`.md` de 10 Ko) et mots** | **\~500 000 articles** (limite souple de 5 Go), soit **\~750 millions de mots** (plafonné à **20 000 fichiers** sur Cloudflare gratuit). | **\~1 000 000 d'articles** (limite stricte de 10 Go), soit **\~1,5 milliard de mots** (plafonné à **20 000 fichiers** sur Cloudflare gratuit). | **\~75 000 articles** (quota par défaut de 750 Mio pour le dépôt), soit **\~112 millions de mots** (sans limite stricte de 20 000 fichiers, mais usage raisonnable exigé). | **Avantage Codeberg pour le nombre de fichiers :** pas de plafond technique à 20 000 fichiers générés, mais espace disque global beaucoup plus restreint (750 Mio). |
+| **Dépôts publics et privés** | Publics et privés illimités gratuitement (collaborateurs illimités). | Publics et privés illimités gratuitement (max. 5 collaborateurs). | **Open source / libre obligatoire** (y compris pour les sites web) ; privés limités à **100 Mo** au total. | **Avantage GitHub :** aucune restriction de licence ni de taille sur les dépôts privés ou sites commerciaux. |
+| **Hébergement et déploiement** | Build et hébergement gérés par **Cloudflare Pages** (intégration GitHub App native). | Build et hébergement gérés par **Cloudflare Pages** (intégration OAuth native). | Hébergé directement sur **Codeberg Pages** (`*.codeberg.page` ou domaine personnalisé) via push sur branche `pages` ou action `git-pages`. | **Avantage Codeberg (souveraineté) :** 100 % hébergé en Europe (association à but non lucratif) sans dépendance à Cloudflare. |
+| **Compilation du site Astro (Build)** | Compilé sur les serveurs Cloudflare (500 builds/mois gratuits, max. 20 min/build). | Compilé sur les serveurs Cloudflare (500 builds/mois gratuits, max. 20 min/build). | **Pas de build automatique natif :** vous devez pousser le dossier `dist/` compilé ou utiliser Woodpecker CI / Forgejo Actions (sur approbation ou runner perso). | **Avantage GitHub &amp; GitLab :** compilation et mise en ligne clés en main à chaque `git push` sans configurer de CI. |
+| **Performance et réseau (CDN)** | Réseau mondial Cloudflare (bande passante illimitée pour le statique). | Réseau mondial Cloudflare (bande passante illimitée pour le statique). | Serveurs statiques `git-pages` en Europe (pas de CDN mondial, déconseillé pour de gros médias ou fort trafic). | **Avantage Cloudflare :** temps de chargement international nettement plus rapides et protection DDoS incluse. |
+| **Domaines personnalisés et HTTPS** | Jusqu'à 100 domaines personnalisés gratuits avec SSL automatique. | Jusqu'à 100 domaines personnalisés gratuits avec SSL automatique. | Gratuit avec certificat Let's Encrypt automatique (configuration DNS via CNAME + enregistrement TXT). | **Égalité :** gestion simple du domaine personnalisé et du HTTPS sur les trois solutions. |
+| **Aperçus avant publication (Previews)** | URL d'aperçu générée automatiquement pour chaque branche et Pull Request. | URL d'aperçu générée automatiquement pour chaque branche et Merge Request. | Possible uniquement via configuration avancée avec Forgejo Actions et `git-pages` (non activé par défaut). | **Avantage GitHub &amp; GitLab :** prévisualisation immédiate des brouillons et modifications avant mise en production. |
+| **Contournement de build** | Supporte `[CI Skip]` ou `[CF-Pages-Skip]` dans les commits. | Supporte `[CI Skip]` ou `[CF-Pages-Skip]` dans les commits. | Non applicable (aucun build déclenché par défaut tant que vous ne mettez pas à jour la branche de publication). | **Avantage Codeberg :** aucune limite mensuelle de déploiements tant que vous publiez directement les fichiers statiques. |
