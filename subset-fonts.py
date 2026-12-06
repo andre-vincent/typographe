@@ -1,346 +1,369 @@
 
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-
 """
-Optimisation des polices pour le Web
-- Sous-ensemble Unicode éditorial
-- Conservation des fonctionnalités OpenType
-- Préservation et vérification des axes variables
-- Génération WOFF2
-- Nettoyage contrôlé des fichiers obsolètes
+Sous-échantillonnage des polices en WOFF2.
+
+- Conserve les caractères de la liste Unicode.
+- Demande la conservation de toutes les fonctionnalités OpenType.
+- Supprime le hinting.
+- Conserve les métadonnées de nom.
+- Détecte et vérifie automatiquement tous les axes variables.
+- Vérifie les principales tables de variation.
+- Interrompt le traitement si une vérification échoue.
 """
 
-import json
+from pathlib import Path
 import shutil
 import subprocess
 import sys
-
-from pathlib import Path
-
 from fontTools.ttLib import TTFont
 
 
 # --------------------------------------------------
-# 1. CONFIGURATION
+# CONFIGURATION
 # --------------------------------------------------
 
 SOURCE_DIR = Path("src/fonts/src")
 OUTPUT_DIR = Path("public/fonts")
 
-MANIFEST = OUTPUT_DIR / "subset-fonts-manifest.json"
-
 FONT_EXTENSIONS = {".ttf", ".otf"}
 
-
-# --------------------------------------------------
-# 2. CARACTÈRES À CONSERVER
-# --------------------------------------------------
-
+# Liste Unicode commune au projet.
 UNICODES_LIST = ",".join([
+    # ASCII, chiffres et alphabet
     "U+0020-007E",
-    "U+00A0-00FF",
-    "U+0100-017F",
-    "U+1E00-1EFF",
+
+    # Espaces et devises
+    "U+00A0",
     "U+2000-200A",
-    "U+2010-2026",
     "U+202F",
-    "U+2030-2033",
-    "U+2039-203A",
-    "U+2044",
     "U+205F",
-    "U+2116",
+    "U+00A2-00A5",
     "U+20AC",
+
+    # Lettres accentuées et ligatures
+    "U+00C0-00FF",
+    "U+0152-0153",
+    "U+0178",
+    "U+1E9E",
+
+    # Ponctuation et symboles
+    "U+00A1",
+    "U+00BF",
+    "U+00AB",
+    "U+00BB",
+    "U+2039-203A",
+    "U+2010-2026",
+    "U+2032-2033",
+    "U+2020-2021",
+    "U+00A7",
+    "U+00AA-00BE",
+    "U+00D7",
+    "U+00B7",
+    "U+2116",
+    "U+2030",
     "U+2122",
     "U+2212",
 ])
 
+# Tables associées aux polices variables.
+# cvar est exclue car elle concerne le hinting,
+# volontairement supprimé par --no-hinting.
+VARIATION_TABLES = {
+    "fvar",
+    "avar",
+    "gvar",
+    "HVAR",
+    "VVAR",
+    "MVAR",
+    "CFF2",
+    "STAT",
+}
+
+
 # --------------------------------------------------
-# 3. VÉRIFICATION DES AXES VARIABLES
+# OUTILS DE VÉRIFICATION
 # --------------------------------------------------
 
-def get_variable_axes(font_path):
+def rounded(value):
+    """Normalise les nombres flottants pour les comparaisons."""
+    return round(float(value), 6)
 
-    with TTFont(font_path) as font:
 
-        if "fvar" not in font:
-            return None
+def get_variable_axes(font):
+    """Retourne tous les axes et instances définis dans fvar."""
 
-        return tuple(
-            (
-                axis.axisTag,
-                axis.minValue,
-                axis.defaultValue,
-                axis.maxValue
-            )
-            for axis in font["fvar"].axes
-        )
+    if "fvar" not in font:
+        return None
+
+    fvar = font["fvar"]
+
+    axes = []
+
+    for axis in fvar.axes:
+        axes.append({
+            "tag": axis.axisTag,
+            "min": rounded(axis.minValue),
+            "default": rounded(axis.defaultValue),
+            "max": rounded(axis.maxValue),
+            "flags": axis.flags,
+            "nameID": axis.axisNameID,
+        })
+
+    instances = []
+
+    for instance in fvar.instances:
+        instances.append({
+            "subfamilyNameID": instance.subfamilyNameID,
+            "postscriptNameID": getattr(
+                instance, "postscriptNameID", 0
+            ),
+            "flags": instance.flags,
+            "coordinates": {
+                tag: rounded(value)
+                for tag, value in sorted(
+                    instance.coordinates.items()
+                )
+            },
+        })
+
+    return {
+        "axes": axes,
+        "instances": instances,
+    }
+
+
+def get_layout_features(font):
+    """Inventorie les tags de fonctionnalités GSUB et GPOS."""
+
+    result = {}
+
+    for table_tag in ("GSUB", "GPOS"):
+        if table_tag not in font:
+            result[table_tag] = []
+            continue
+
+        layout = font[table_tag].table
+        feature_list = getattr(layout, "FeatureList", None)
+
+        if feature_list is None:
+            result[table_tag] = []
+            continue
+
+        tags = {
+            record.FeatureTag
+            for record in feature_list.FeatureRecord
+        }
+
+        result[table_tag] = sorted(tags)
+
+    return result
 
 
 def verify_font(source_path, output_path):
+    """Vérifie le fichier produit par rapport à la source."""
 
-    source_axes = get_variable_axes(source_path)
-    output_axes = get_variable_axes(output_path)
+    with TTFont(source_path) as source, TTFont(output_path) as output:
 
-    if source_axes != output_axes:
-
-        raise RuntimeError(
-            f"Les axes variables ne correspondent pas : "
-            f"{source_path.name}"
-        )
-
-    # Vérification de l'ouverture du fichier produit
-    with TTFont(output_path) as font:
-
-        if "cmap" not in font:
+        if output.flavor != "woff2":
             raise RuntimeError(
-                f"Table Unicode cmap absente : {output_path.name}"
+                f"{output_path.name} n'est pas un fichier WOFF2."
             )
 
-    return source_axes
-
-
-# --------------------------------------------------
-# 4. LECTURE DU MANIFESTE
-# --------------------------------------------------
-
-def read_manifest():
-
-    if not MANIFEST.exists():
-        return set()
-
-    with MANIFEST.open("r", encoding="utf-8") as file:
-
-        data = json.load(file)
-
-    generated = data.get("generated", [])
-
-    if not isinstance(generated, list):
-        raise RuntimeError("Manifeste invalide.")
-
-    for name in generated:
-
-        if (
-            not isinstance(name, str)
-            or Path(name).name != name
-            or not name.lower().endswith(".woff2")
-        ):
+        if "cmap" not in output:
             raise RuntimeError(
-                "Nom de fichier invalide dans le manifeste."
+                f"Table cmap absente : {output_path.name}"
             )
 
-    return set(generated)
+        # Vérification des axes et des instances variables.
+        source_axes = get_variable_axes(source)
+        output_axes = get_variable_axes(output)
 
+        if source_axes != output_axes:
+            raise RuntimeError(
+                f"Axes ou instances variables modifiés : "
+                f"{source_path.name}"
+            )
 
-# --------------------------------------------------
-# 5. OPTIMISATION DES POLICES
-# --------------------------------------------------
+        if source_axes:
+            # Vérifie que les noms des axes restent accessibles.
+            for axis in source["fvar"].axes:
+                name_id = axis.axisNameID
 
-def subset_fonts():
+                source_name = source["name"].getDebugName(name_id)
+                output_name = output["name"].getDebugName(name_id)
 
-    # Vérification de FontTools
-    pyftsubset = shutil.which("pyftsubset")
+                if source_name and not output_name:
+                    raise RuntimeError(
+                        f"Nom d'axe manquant (nameID {name_id}) : "
+                        f"{source_path.name}"
+                    )
 
-    if pyftsubset is None:
-        raise RuntimeError(
-            "pyftsubset est introuvable. "
-            "Vérifiez l'installation de FontTools."
+        # Vérification des tables de variation.
+        for tag in VARIATION_TABLES:
+            if tag in source and tag not in output:
+                raise RuntimeError(
+                    f"Table de variation {tag} perdue : "
+                    f"{source_path.name}"
+                )
+
+        # Vérification des fonctionnalités OpenType.
+        source_features = get_layout_features(source)
+        output_features = get_layout_features(output)
+
+        for table_tag in ("GSUB", "GPOS"):
+            missing = (
+                set(source_features[table_tag])
+                - set(output_features[table_tag])
+            )
+
+            if missing:
+                raise RuntimeError(
+                    f"Fonctionnalités {table_tag} manquantes "
+                    f"dans {output_path.name} : "
+                    f"{', '.join(sorted(missing))}"
+                )
+
+        print(f"Vérification réussie : {output_path.name}")
+
+        if source_axes:
+            print(
+                "  Axes variables :",
+                ", ".join(
+                    axis["tag"] for axis in source_axes["axes"]
+                )
+            )
+
+        print(
+            "  Fonctionnalités GSUB :",
+            len(output_features["GSUB"])
+        )
+        print(
+            "  Fonctionnalités GPOS :",
+            len(output_features["GPOS"])
         )
 
-    if not SOURCE_DIR.is_dir():
 
+# --------------------------------------------------
+# SOUS-ÉCHANTILLONNAGE
+# --------------------------------------------------
+
+def subset_font(source_path, output_path, pyftsubset):
+
+    temp_path = output_path.with_name(
+        output_path.stem + ".tmp" + output_path.suffix
+    )
+
+    command = [
+        pyftsubset,
+        str(source_path),
+        f"--unicodes={UNICODES_LIST}",
+        "--layout-features=*",
+        "--no-hinting",
+        "--no-glyph-names",
+        "--name-IDs=*",
+        "--notdef-glyph",
+        "--no-notdef-outline",
+        "--flavor=woff2",
+        f"--output-file={temp_path}",
+    ]
+
+    try:
+        print(f"\nTraitement : {source_path}")
+
+        subprocess.run(command, check=True)
+
+        if not temp_path.exists() or temp_path.stat().st_size == 0:
+            raise RuntimeError("Le fichier WOFF2 produit est vide.")
+
+        # Vérifier avant de remplacer le fichier final.
+        verify_font(source_path, temp_path)
+
+        temp_path.replace(output_path)
+
+        size_kb = output_path.stat().st_size / 1024
+
+        print(f"  Fichier créé : {output_path}")
+        print(f"  Taille : {size_kb:.1f} Ko")
+
+    finally:
+        if temp_path.exists():
+            temp_path.unlink()
+
+
+# --------------------------------------------------
+# EXÉCUTION
+# --------------------------------------------------
+
+def main():
+
+    if not SOURCE_DIR.exists():
         raise FileNotFoundError(
             f"Dossier source introuvable : {SOURCE_DIR}"
         )
 
+    pyftsubset = shutil.which("pyftsubset")
+
+    if not pyftsubset:
+        raise RuntimeError(
+            "pyftsubset est introuvable. "
+            "FontTools doit être installé dans l'environnement."
+        )
+
+    sources = sorted(
+        path for path in SOURCE_DIR.rglob("*")
+        if path.is_file()
+        and path.suffix.lower() in FONT_EXTENSIONS
+    )
+
+    if not sources:
+        raise RuntimeError(
+            f"Aucune police TTF ou OTF trouvée dans {SOURCE_DIR}"
+        )
+
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Lecture des anciennes générations
-    previous_files = read_manifest()
+    # Détecter les noms de sortie en double.
+    output_paths = {}
 
-    # Liste triée des polices sources
-    source_files = sorted(
-        [
-            path for path in SOURCE_DIR.iterdir()
-            if path.is_file()
-            and path.suffix.lower() in FONT_EXTENSIONS
-        ],
-        key=lambda path: path.name.casefold()
-    )
+    for source_path in sources:
+        relative_path = source_path.relative_to(SOURCE_DIR)
+        output_path = (
+            OUTPUT_DIR / relative_path
+        ).with_suffix(".woff2")
 
-    if not source_files:
+        key = str(output_path).lower()
 
-        raise RuntimeError(
-            f"Aucune police trouvée dans {SOURCE_DIR}"
-        )
-
-    # Détection des collisions de noms
-    output_names = [
-        path.stem + ".woff2"
-        for path in source_files
-    ]
-
-    normalized_names = [
-        name.casefold() for name in output_names
-    ]
-
-    if len(normalized_names) != len(set(normalized_names)):
-
-        raise RuntimeError(
-            "Deux polices produisent le même nom de fichier WOFF2."
-        )
-
-    generated_files = set()
-
-    print(
-        f"\nOptimisation de {len(source_files)} police(s)...\n"
-    )
-
-    # Traitement de chaque police
-    for source_path in source_files:
-
-        output_name = source_path.stem + ".woff2"
-
-        output_path = OUTPUT_DIR / output_name
-
-        temp_path = OUTPUT_DIR / (
-            "." + source_path.stem + ".tmp.woff2"
-        )
-
-        print(f"Traitement : {source_path.name}")
-
-        try:
-
-            original_size = source_path.stat().st_size
-
-            # Vérification de la police source
-            source_axes = get_variable_axes(source_path)
-
-            font_type = (
-                "VARIABLE"
-                if source_axes is not None
-                else "STATIQUE"
+        if key in output_paths:
+            raise RuntimeError(
+                "Collision entre deux fichiers sources : "
+                f"{output_paths[key]} et {source_path}"
             )
 
-            print(f"  Type : {font_type}")
+        output_paths[key] = source_path
 
-            # Commande FontTools
-            command = [
+    print(f"{len(sources)} police(s) à traiter.")
 
-                pyftsubset,
+    for source_path in sources:
+        relative_path = source_path.relative_to(SOURCE_DIR)
+        output_path = (
+            OUTPUT_DIR / relative_path
+        ).with_suffix(".woff2")
 
-                str(source_path),
+        output_path.parent.mkdir(parents=True, exist_ok=True)
 
-                f"--unicodes={UNICODES_LIST}",
-
-                "--layout-features=*",
-
-                "--glyph-names",
-
-                "--notdef-outline",
-
-                "--name-IDs=*",
-
-                "--flavor=woff2",
-
-                f"--output-file={temp_path}"
-
-            ]
-
-            # Exécution du sous-ensemble
-            subprocess.run(
-                command,
-                check=True
-            )
-
-            # Vérification du résultat
-            if not temp_path.is_file():
-                raise RuntimeError(
-                    "Le fichier WOFF2 n'a pas été créé."
-                )
-
-            if temp_path.stat().st_size == 0:
-                raise RuntimeError(
-                    "Le fichier WOFF2 est vide."
-                )
-
-            verify_font(source_path, temp_path)
-
-            # Remplacement de l'ancienne version
-            temp_path.replace(output_path)
-
-            generated_files.add(output_name)
-
-            optimized_size = output_path.stat().st_size
-
-            reduction = (
-                100 * (1 - optimized_size / original_size)
-            )
-
-            print(f"  Succès : {output_name}")
-            print(f"  Original : {original_size:,} octets")
-            print(f"  Optimisé : {optimized_size:,} octets")
-            print(f"  Réduction : {reduction:.1f} %\n")
-
-        except Exception:
-
-            if temp_path.exists():
-                temp_path.unlink()
-
-            raise
-
-    # --------------------------------------------------
-    # 6. NETTOYAGE DES FICHIERS OBSOLÈTES
-    # --------------------------------------------------
-
-    obsolete_files = previous_files - generated_files
-
-    for name in sorted(obsolete_files):
-
-        obsolete_path = OUTPUT_DIR / name
-
-        if obsolete_path.is_file():
-
-            obsolete_path.unlink()
-
-            print(f"Fichier obsolète supprimé : {name}")
-
-    # --------------------------------------------------
-    # 7. MISE À JOUR DU MANIFESTE
-    # --------------------------------------------------
-
-    temp_manifest = OUTPUT_DIR / ".manifest.tmp"
-
-    with temp_manifest.open("w", encoding="utf-8") as file:
-
-        json.dump(
-            {
-                "generated": sorted(generated_files)
-            },
-            file,
-            indent=2,
-            ensure_ascii=False
+        subset_font(
+            source_path,
+            output_path,
+            pyftsubset
         )
 
-        file.write("\n")
+    print("\nTous les fichiers ont été traités et vérifiés.")
 
-    temp_manifest.replace(MANIFEST)
-
-    print("\nOptimisation terminée.")
-    print(f"{len(generated_files)} police(s) générée(s).")
-
-
-# --------------------------------------------------
-# 8. EXÉCUTION
-# --------------------------------------------------
 
 if __name__ == "__main__":
-
     try:
-        subset_fonts()
-
+        main()
     except Exception as error:
-
         print(f"\nERREUR : {error}", file=sys.stderr)
-
         sys.exit(1)
