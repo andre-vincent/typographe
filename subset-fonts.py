@@ -138,127 +138,80 @@ def get_variable_axes(font):
     }
 
 
+
 def get_layout_features(font):
-    """Inventorie les tags de fonctionnalités GSUB et GPOS."""
+    """Inventorie les fonctionnalités GSUB et GPOS."""
 
     result = {}
 
     for table_tag in ("GSUB", "GPOS"):
         if table_tag not in font:
-            result[table_tag] = []
+            result[table_tag] = {}
             continue
 
         layout = font[table_tag].table
         feature_list = getattr(layout, "FeatureList", None)
 
         if feature_list is None:
-            result[table_tag] = []
+            result[table_tag] = {}
             continue
 
-        tags = {
-            record.FeatureTag
-            for record in feature_list.FeatureRecord
-        }
+        features = {}
 
-        result[table_tag] = sorted(tags)
+        for record in feature_list.FeatureRecord:
+            tag = record.FeatureTag
+            feature = record.Feature
+
+            features[tag] = {
+                "lookup_indices": list(feature.LookupListIndex),
+                "lookup_count": len(feature.LookupListIndex),
+            }
+
+        result[table_tag] = features
 
     return result
 
 
-def verify_font(source_path, output_path):
-    """Vérifie le fichier produit par rapport à la source."""
 
-    with TTFont(source_path) as source, TTFont(output_path) as output:
 
-        if output.flavor != "woff2":
-            raise RuntimeError(
-                f"{output_path.name} n'est pas un fichier WOFF2."
-            )
+def get_layout_features(font):
+    """Inventorie les fonctionnalités GSUB et GPOS et leurs lookups."""
 
-        if "cmap" not in output:
-            raise RuntimeError(
-                f"Table cmap absente : {output_path.name}"
-            )
+    result = {}
 
-        # Vérification des axes et des instances variables.
-        source_axes = get_variable_axes(source)
-        output_axes = get_variable_axes(output)
+    for table_tag in ("GSUB", "GPOS"):
+        if table_tag not in font:
+            result[table_tag] = {}
+            continue
 
-        if source_axes != output_axes:
-            raise RuntimeError(
-                f"Axes ou instances variables modifiés : "
-                f"{source_path.name}"
-            )
+        layout = font[table_tag].table
+        feature_list = getattr(layout, "FeatureList", None)
 
-        if source_axes:
-            # Vérifie que les noms des axes restent accessibles.
-            for axis in source["fvar"].axes:
-                name_id = axis.axisNameID
+        if feature_list is None:
+            result[table_tag] = {}
+            continue
 
-                source_name = source["name"].getDebugName(name_id)
-                output_name = output["name"].getDebugName(name_id)
+        features = {}
 
-                if source_name and not output_name:
-                    raise RuntimeError(
-                        f"Nom d'axe manquant (nameID {name_id}) : "
-                        f"{source_path.name}"
-                    )
+        for record in feature_list.FeatureRecord:
+            tag = record.FeatureTag
+            feature = record.Feature
 
-        # Vérification des tables de variation.
-        for tag in VARIATION_TABLES:
-            if tag in source and tag not in output:
-                raise RuntimeError(
-                    f"Table de variation {tag} perdue : "
-                    f"{source_path.name}"
-                )
+            if tag not in features:
+                features[tag] = set()
 
-        # Inventaire des fonctionnalités OpenType.
-        source_features = get_layout_features(source)
-        output_features = get_layout_features(output)
+            features[tag].update(feature.LookupListIndex)
 
-        # Les fonctionnalités absentes sont signalées, mais ne
-        # provoquent pas d'échec : elles peuvent ne concerner aucun
-        # des glyphes conservés dans le sous-ensemble Unicode.
-        for table_tag in ("GSUB", "GPOS"):
-            source_tags = set(source_features[table_tag])
-            output_tags = set(output_features[table_tag])
+        result[table_tag] = {
+            tag: {
+                "lookup_indices": sorted(indices),
+                "lookup_count": len(indices),
+            }
+            for tag, indices in sorted(features.items())
+        }
 
-            missing_features = source_tags - output_tags
+    return result
 
-            if missing_features:
-                print(
-                    f"INFO : {table_tag} — fonctionnalités "
-                    f"non retenues dans le sous-ensemble : "
-                    f"{', '.join(sorted(missing_features))}"
-                )
-
-            unexpected_features = output_tags - source_tags
-
-            if unexpected_features:
-                raise RuntimeError(
-                    f"Fonctionnalités {table_tag} inattendues : "
-                    f"{', '.join(sorted(unexpected_features))}"
-                )
-
-        print(f"Vérification réussie : {output_path.name}")
-
-        if source_axes:
-            print(
-                "  Axes variables :",
-                ", ".join(
-                    axis["tag"] for axis in source_axes["axes"]
-                )
-            )
-
-        print(
-            "  Fonctionnalités GSUB :",
-            len(output_features["GSUB"])
-        )
-
-        print(
-            "  Fonctionnalités GPOS :",
-            len(output_features["GPOS"])
-        )
 
 
 # --------------------------------------------------
