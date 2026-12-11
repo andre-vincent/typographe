@@ -1,13 +1,12 @@
 ---
 title: La fabrication du consentement
-excerpt: >-
+excerpt:
   Comment le capital obtient-il l’adhésion volontaire des classes subalternes à
   un ordre fondé sur leur propre exploitation ? Des monopoles médiatiques aux
   algorithmes des plateformes et à l’intelligence artificielle, anatomie
   matérialiste des rouages qui façonnent notre « bon sens ».
 category: Politique
 date: 2026-12-11
-updatedDate: 2026-12-11
 author:
   name: André Vincent
   role: Éditeur, typographe, enseignant, militant syndical et politique
