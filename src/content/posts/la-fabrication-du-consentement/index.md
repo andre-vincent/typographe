@@ -44,15 +44,10 @@ Chez Gramsci comme chez Chomsky, la pérennité d’un bloc historique dominant 
 Les deux approches s’éclairent mutuellement par leurs angles d’attaque respectifs face au basculement numérique contemporain :
 
 | **Dimensions d’analyse** | **Hégémonie culturelle (Antonio Gramsci)** | **Construction du consentement (Chomsky et Herman)** |
-
 |---|---|---|
-
 | **Cadre théorique** | Marxisme hétérodoxe et philosophie de la praxis | Économie politique des médias et matérialisme institutionnel |
-
 | **Espaces d’exercice** | Ensemble de la société civile (école, Église, syndicats, arts, langage, culture populaire et numérique) | Monopoles médiatiques, relations publiques, plateformes sociales et IA |
-
 | **Mécanisme opératoire** | Lutte de classe idéologique pour la direction morale et intellectuelle | Filtrage économique, managérial et algorithmique de l’information |
-
 | **Acteurs centraux** | Intellectuels organiques élaborant des visions du monde antagonistes | Bourgeoisie médiatique et technologique, annonceurs, appareils d’État |
 
 Gramsci apporte une profondeur historique et dialectique irremplaçable : il montre que le consentement s’enracine dans la matérialité de la culture quotidienne — désormais colonisée par l’accélération temporelle des flux numériques et les assistants conversationnels[^8] — bien avant la réception d’un discours politique explicite. Toutefois, là où le modèle de Chomsky peut parfois sembler verrouillé, Gramsci rappelle que l’hégémonie n’est jamais acquise une fois pour toutes : le « sens commun » demeure un champ de bataille traversé par des contradictions où les classes subalternes peuvent forger, par la praxis collective, la sobriété technologique et la réappropriation démocratique des outils numériques défendues par Durand Folco et Martineau, une véritable *contre-hégémonie* capable de subvertir l’ordre algorithmique.
