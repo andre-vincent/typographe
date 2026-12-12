@@ -119,7 +119,7 @@
     --font-display: var(--font-serif);
 
   --layout-wide: 75rem;
-  --layout-content: 54ch; /* <- original 45rem  */
+  --layout-content: 56ch; /* <- original 45rem  */
   --gutter: 1.5rem;
   --space-section: clamp(4rem, 8vw, 7.5rem);
 
