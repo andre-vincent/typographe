@@ -751,6 +751,25 @@
     hyphens: auto;
   }
 */
+
+.prose p,
+.prose ul,
+.prose ol {
+  margin: 1.4rem 0;
+  color: color-mix(in srgb, var(--foreground) 92%, transparent);
+
+  /* Césure soignée (~66 signes réels pour 54ch) */
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  -webkit-hyphenate-limit-before: 3;
+  -webkit-hyphenate-limit-after: 3;
+  hyphenate-limit-chars: 7 3 3;
+
+  text-wrap: pretty;
+}
+
+
+  
   .prose ul,
   .prose ol {
     padding-left: 1.35rem;
