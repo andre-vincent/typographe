@@ -1,4 +1,5 @@
 ---
+import printCssUrl from "@/styles/print.css?url";
 import { Image } from "astro:assets";
 import { getCollection, render } from "astro:content";
 import LocalIcon from "@/components/LocalIcon.astro";
@@ -90,6 +91,7 @@ const structuredData = {
   type="article"
   structuredData={structuredData}
 >
+  <link slot="head" rel="stylesheet" href={printCssUrl} media="print" />
   <SiteHeader posts={allPosts} />
   <main id="content" class="outer">
     <article>
