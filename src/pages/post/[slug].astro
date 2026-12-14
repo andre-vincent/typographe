@@ -118,6 +118,17 @@ const structuredData = {
 
         <div class="mt-8 flex flex-wrap items-center gap-2 border-t border-border pt-6" role="group" aria-labelledby="share-heading">
           <h2 id="share-heading" class="eyebrow mr-1">Partager</h2>
+
+          <button
+  type="button"
+  class="share-btn"
+  aria-label={`Partager ${data.title}`}
+  onclick={`const s=this.parentElement?.querySelector('[data-copy-status]');if(navigator.share){navigator.share({title:${JSON.stringify(title)},url:${JSON.stringify(articleUrl)}}).catch(()=>{})}else if(navigator.clipboard?.writeText){navigator.clipboard.writeText(${JSON.stringify(articleUrl)}).then(()=>{if(s)s.textContent='Lien copié'}).catch(()=>{if(s)s.textContent='La copie a échoué'})}else if(s){s.textContent='La copie a échoué'}`}
+>
+  <LocalIcon name="share" className="h-4 w-4" />
+</button>
+
+
           {shareLinks.map((link) => (
             <a
               href={link.href}
