@@ -1,0 +1,232 @@
+@media print {
+  /* 1. Format de page et marges éditoriales (Lettre US) */
+  @page {
+    size: letter portrait;
+    margin: 1.8cm 1.5cm 2cm 1.5cm;
+  }
+
+  /* 2. Réinitialisation des couleurs, ombres et polices d'écran */
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* 3. Masquage exact de l'interface du site et des blocs demandés */
+  body > header,
+  body > footer,
+  dialog,
+  [role="group"][aria-labelledby="share-heading"], /* Bloc Partager */
+  main#content > article > footer,                 /* Navigation Précédent / Suivant */
+  main#content > section[aria-labelledby="keep-reading"], /* Articles connexes */
+  .code-copy-button,                               /* Bouton "Copier" des blocs de code */
+  .sr-only {
+    display: none !important;
+  }
+
+  /* 4. Base typographique papier */
+  html {
+    font-size: 10pt;
+  }
+
+  body {
+    line-height: 1.45;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+  }
+
+  /* Neutralisation des conteneurs de mise en page Astro (.outer, .canvas, .inner) */
+  main#content,
+  main#content > article,
+  main#content .canvas,
+  main#content .inner,
+  main#content .prose {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* 5. En-tête de l'article (.canvas dans article > header) */
+  main#content > article > header {
+    padding-top: 0 !important;
+    padding-bottom: 0.8em !important;
+    margin-bottom: 1.2em !important;
+    border-bottom: 1pt solid #000 !important;
+  }
+
+  .post-meta {
+    font-size: 8.5pt;
+    margin-bottom: 0.5em;
+  }
+
+  .article-title {
+    font-size: 20pt !important;
+    line-height: 1.15 !important;
+    margin: 0.25em 0 0.4em 0 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  .article-excerpt {
+    font-size: 11pt !important;
+    line-height: 1.4 !important;
+    margin: 0.5em 0 0 0 !important;
+  }
+
+  /* 6. Image de couverture (.article-image.inner) */
+  .article-image {
+    margin: 0 0 1.2em 0 !important;
+    text-align: center;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .article-image img {
+    max-height: 7.5cm !important;
+    width: auto !important;
+    max-width: 100% !important;
+    border-radius: 0 !important;
+  }
+
+  .article-image figcaption {
+    max-width: none !important;
+    font-size: 8.5pt !important;
+    font-style: italic;
+    text-align: left;
+    margin-top: 0.35em !important;
+  }
+
+  /* 7. Mise en page sur deux colonnes du corps de l'article (.prose) */
+  main#content .prose {
+    margin-top: 0 !important;
+    column-count: 2;
+    column-gap: 0.85cm;
+    column-rule: 0.5pt solid #ccc;
+    column-fill: auto;
+  }
+
+  /* 8. Justification et césures françaises */
+  .prose p,
+  .prose li {
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    orphans: 3;
+    widows: 3;
+  }
+
+  .prose p {
+    margin-top: 0;
+    margin-bottom: 0.7em;
+  }
+
+  .prose ul,
+  .prose ol {
+    margin-top: 0;
+    margin-bottom: 0.8em;
+    padding-left: 1.2em;
+  }
+
+  .prose li {
+    margin-bottom: 0.35em;
+  }
+
+  /* 9. Intertitres (évite qu'un titre reste seul en bas de colonne) */
+  .prose h2,
+  .prose h3,
+  .prose h4 {
+    line-height: 1.25;
+    margin-top: 1.1em;
+    margin-bottom: 0.35em;
+    break-after: avoid;
+    page-break-after: avoid;
+    text-align: left;
+    hyphens: none;
+  }
+
+  .prose h2 {
+    font-size: 12pt;
+    border-bottom: 0.5pt solid #888;
+    padding-bottom: 0.15em;
+  }
+
+  .prose h3 {
+    font-size: 10.5pt;
+  }
+
+  /* 10. Tableaux, citations, callouts et blocs de code dans .prose */
+  .prose table,
+  .prose figure,
+  .prose blockquote,
+  .prose pre,
+  .code-copy-frame {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Les tableaux s'étendent sur les deux colonnes pour rester lisibles */
+  .prose table {
+    column-span: all;
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.2em 0;
+    font-size: 8.5pt;
+  }
+
+  .prose th,
+  .prose td {
+    border: 0.5pt solid #666;
+    padding: 0.45em 0.6em;
+    text-align: left;
+    vertical-align: top;
+    hyphens: none;
+  }
+
+  .prose th {
+    font-weight: 700;
+    background-color: #f2f2f2 !important;
+  }
+
+  .prose blockquote {
+    margin: 0.9em 0;
+    padding-left: 0.8em;
+    border-left: 2pt solid #444;
+    font-style: italic;
+  }
+
+  .prose pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 8pt;
+    border: 0.5pt solid #999;
+    padding: 0.5em;
+  }
+
+  /* 11. Notes de bas de page (générées par Remark/Rehype en fin de .prose) */
+  .prose section.footnotes,
+  .prose [data-footnotes] {
+    column-span: all;
+    margin-top: 1.5em;
+    padding-top: 0.8em;
+    border-top: 0.75pt solid #000;
+    font-size: 8.5pt;
+    line-height: 1.35;
+  }
+
+  a[data-footnote-backref],
+  .data-footnote-backref {
+    display: none !important;
+  }
+
+  /* Éviter d'imprimer l'ancre #user-content-fn-... après les appels de notes */
+  .prose a[href^="#"]::after {
+    content: none !important;
+  }
+}
