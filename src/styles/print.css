@@ -2,192 +2,190 @@
    Feuille de style d'impression — Typographe (Format Lettre US portrait)
    ========================================================================== */
 
-@media print {
-  /* Configuration de la page Lettre US */
-  @page {
-    size: letter portrait;
-    margin: 1.8cm 1.6cm 2cm 1.6cm;
-  }
+@page {
+  size: letter portrait;
+  margin: 1.8cm 1.6cm 2cm 1.6cm;
+}
 
-  /* Réinitialisation globale et taille de police forcée à 10pt */
-  html,
-  body {
-    font-size: 10pt !important;
-    line-height: 1.42 !important;
-    color: #000000 !important;
-    background: #ffffff !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    width: 100% !important;
-    max-width: none !important;
-  }
+html,
+body {
+  display: block !important;
+  font-size: 10pt !important;
+  line-height: 1.42 !important;
+  color: #000000 !important;
+  background: #ffffff !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+}
 
-  /* Masquage des éléments d'interface du site */
-  body > header,
-  body > footer,
-  nav,
-  [role="group"][aria-labelledby="share-heading"],
-  main#content > article > footer,
-  main#content > section[aria-labelledby="keep-reading"],
-  .code-copy-button,
-  .no-print {
-    display: none !important;
-  }
+/* Masquage des éléments d'interface du site */
+body > header,
+body > footer,
+nav,
+[role="group"][aria-labelledby="share-heading"],
+main#content > article > footer,
+main#content > section[aria-labelledby="keep-reading"],
+.code-copy-button,
+.no-print {
+  display: none !important;
+}
 
-  /* Conteneur principal pleine largeur */
-  main#content,
-  main#content > article {
-    width: 100% !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
+/* Conteneur principal en bloc pleine largeur */
+main#content,
+main#content > article {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
 
-  /* En-tête de l'article et image principale pleine largeur */
-  main#content > article > header,
-  .article-image,
-  .article-image img {
-    display: block !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
+/* En-tête de l'article et image principale pleine largeur */
+main#content > article > header,
+.article-image,
+.article-image img {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
 
-  .article-image {
-    margin-bottom: 1.2rem !important;
-  }
+.article-image {
+  margin-bottom: 1.2rem !important;
+}
 
-  .article-image img {
-    height: auto !important;
-    max-height: 8cm !important;
-    object-fit: cover !important;
-  }
+.article-image img {
+  height: auto !important;
+  max-height: 8cm !important;
+  object-fit: cover !important;
+}
 
-  /* Corps de l'article sur deux colonnes */
-  .prose {
-    font-size: 10pt !important;
-    line-height: 1.42 !important;
-    color: #000000 !important;
-    width: 100% !important;
-    max-width: none !important;
-    column-count: 2 !important;
-    column-gap: 0.8cm !important;
-    column-fill: balance;
-    text-align: justify;
-    hyphens: auto;
-    -webkit-hyphens: auto;
-  }
+/* Corps de l'article : forcer display: block pour débloquer column-count */
+.prose {
+  display: block !important;
+  font-size: 10pt !important;
+  line-height: 1.42 !important;
+  color: #000000 !important;
+  width: 100% !important;
+  max-width: none !important;
+  columns: 2 !important;
+  -webkit-columns: 2 !important;
+  -moz-columns: 2 !important;
+  column-count: 2 !important;
+  column-gap: 0.8cm !important;
+  column-fill: auto;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
 
-  .prose p,
-  .prose li,
-  .prose blockquote {
-    font-size: 10pt !important;
-    line-height: 1.42 !important;
-  }
+.prose p,
+.prose li,
+.prose blockquote {
+  font-size: 10pt !important;
+  line-height: 1.42 !important;
+}
 
-  /* Éviter les veuves, orphelines et coupures disgracieuses */
-  .prose p {
-    orphans: 3;
-    widows: 3;
-    margin-top: 0;
-    margin-bottom: 0.65em;
-  }
+.prose p {
+  orphans: 3;
+  widows: 3;
+  margin-top: 0;
+  margin-bottom: 0.65em;
+}
 
-  .prose h1,
-  .prose h2,
-  .prose h3,
-  .prose h4 {
-    color: #000000 !important;
-    break-after: avoid;
-    page-break-after: avoid;
-    margin-top: 1.1em;
-    margin-bottom: 0.4em;
-    text-align: left;
-    hyphens: none;
-  }
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  color: #000000 !important;
+  break-after: avoid;
+  page-break-after: avoid;
+  margin-top: 1.1em;
+  margin-bottom: 0.4em;
+  text-align: left;
+  hyphens: none;
+}
 
-  .prose figure,
-  .prose pre,
-  .prose blockquote {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
+.prose figure,
+.prose pre,
+.prose blockquote {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
 
-  /* Blocs de code */
-  .prose pre {
-    font-size: 8.5pt !important;
-    line-height: 1.35 !important;
-    white-space: pre-wrap !important;
-    word-wrap: break-word !important;
-    border: 0.5pt solid #cccccc !important;
-    background: #f8f8f8 !important;
-    padding: 0.4cm !important;
-  }
+.prose pre {
+  font-size: 8.5pt !important;
+  line-height: 1.35 !important;
+  white-space: pre-wrap !important;
+  word-wrap: break-word !important;
+  border: 0.5pt solid #cccccc !important;
+  background: #f8f8f8 !important;
+  padding: 0.4cm !important;
+}
 
-  .prose code {
-    font-size: 8.5pt !important;
-  }
+.prose code {
+  font-size: 8.5pt !important;
+}
 
-  /* Éléments pleine largeur traversant les deux colonnes */
-  .prose table,
-  .prose section.footnotes,
-  .prose [data-footnotes] {
-    column-span: all !important;
-    -webkit-column-span: all !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin-top: 0.8cm !important;
-    margin-bottom: 0.8cm !important;
-  }
+/* Éléments pleine largeur traversant les deux colonnes */
+.prose table,
+.prose section.footnotes,
+.prose [data-footnotes] {
+  display: block !important;
+  column-span: all !important;
+  -webkit-column-span: all !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-top: 0.8cm !important;
+  margin-bottom: 0.8cm !important;
+}
 
-  /* Mise en forme des tableaux */
-  .prose table {
-    border-collapse: collapse !important;
-    font-size: 9pt !important;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
+.prose table {
+  display: table !important;
+  border-collapse: collapse !important;
+  font-size: 9pt !important;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
 
-  .prose th,
-  .prose td {
-    border: 0.5pt solid #666666 !important;
-    padding: 4pt 6pt !important;
-    text-align: left !important;
-  }
+.prose th,
+.prose td {
+  border: 0.5pt solid #666666 !important;
+  padding: 4pt 6pt !important;
+  text-align: left !important;
+}
 
-  .prose th {
-    background-color: #f0f0f0 !important;
-    font-weight: bold !important;
-  }
+.prose th {
+  background-color: #f0f0f0 !important;
+  font-weight: bold !important;
+}
 
-  /* Notes de bas de page en pleine largeur */
-  .prose section.footnotes,
-  .prose [data-footnotes] {
-    border-top: 0.75pt solid #000000 !important;
-    padding-top: 0.4cm !important;
-    font-size: 8.5pt !important;
-    line-height: 1.35 !important;
-  }
+.prose section.footnotes,
+.prose [data-footnotes] {
+  border-top: 0.75pt solid #000000 !important;
+  padding-top: 0.4cm !important;
+  font-size: 8.5pt !important;
+  line-height: 1.35 !important;
+}
 
-  .prose section.footnotes p,
-  .prose section.footnotes li,
-  .prose [data-footnotes] p,
-  .prose [data-footnotes] li {
-    font-size: 8.5pt !important;
-    line-height: 1.35 !important;
-  }
+.prose section.footnotes p,
+.prose section.footnotes li,
+.prose [data-footnotes] p,
+.prose [data-footnotes] li {
+  font-size: 8.5pt !important;
+  line-height: 1.35 !important;
+}
 
-  /* Masquer l'icône de retour des notes de bas de page à l'impression */
-  .data-footnote-backref {
-    display: none !important;
-  }
+.data-footnote-backref {
+  display: none !important;
+}
 
-  /* Liens sobres pour l'impression */
-  a {
-    color: #000000 !important;
-    text-decoration: none !important;
-  }
+a {
+  color: #000000 !important;
+  text-decoration: none !important;
 }
