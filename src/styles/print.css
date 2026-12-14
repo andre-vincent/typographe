@@ -7,6 +7,7 @@
   margin: 1.8cm 1.6cm 2cm 1.6cm;
 }
 
+:root,
 html,
 body {
   display: block !important;
@@ -20,9 +21,10 @@ body {
   max-width: none !important;
 }
 
-/* Masquage des éléments d'interface du site */
+/* Masquage de l'interface du site et des éléments superflus */
 body > header,
 body > footer,
+.site-header,
 nav,
 [role="group"][aria-labelledby="share-heading"],
 main#content > article > footer,
@@ -32,70 +34,110 @@ main#content > section[aria-labelledby="keep-reading"],
   display: none !important;
 }
 
-/* Conteneur principal en bloc pleine largeur */
+/* Déblocage des conteneurs parents d'Astro */
 main#content,
-main#content > article {
+main#content > article,
+.outer,
+.inner,
+.canvas {
   display: block !important;
   width: 100% !important;
   max-width: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-/* En-tête de l'article et image principale pleine largeur */
-main#content > article > header,
-.article-image,
-.article-image img {
-  display: block !important;
-  width: 100% !important;
-  max-width: 100% !important;
   margin-left: 0 !important;
   margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* En-tête de l'article pleine largeur */
+main#content > article > header {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  padding-top: 0 !important;
+  margin-bottom: 1.2rem !important;
   break-inside: avoid;
   page-break-inside: avoid;
 }
 
+.article-title {
+  font-size: 22pt !important;
+  line-height: 1.15 !important;
+  margin-top: 0.4rem !important;
+  color: #000000 !important;
+}
+
+.article-excerpt {
+  font-size: 11pt !important;
+  line-height: 1.4 !important;
+  margin-top: 0.6rem !important;
+  color: #222222 !important;
+}
+
+/* Image principale pleine largeur */
 .article-image {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin-top: 0.8rem !important;
   margin-bottom: 1.2rem !important;
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 .article-image img {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
   height: auto !important;
-  max-height: 8cm !important;
+  max-height: 7.5cm !important;
   object-fit: cover !important;
 }
 
-/* Corps de l'article : forcer display: block pour débloquer column-count */
-.prose {
+.article-image figcaption {
+  max-width: none !important;
+  margin-top: 0.3rem !important;
+  font-size: 8.5pt !important;
+  color: #444444 !important;
+}
+
+/* Corps de l'article sur deux colonnes */
+.prose,
+.prose.canvas {
   display: block !important;
   font-size: 10pt !important;
   line-height: 1.42 !important;
   color: #000000 !important;
   width: 100% !important;
   max-width: none !important;
-  columns: 2 !important;
-  -webkit-columns: 2 !important;
-  -moz-columns: 2 !important;
+  margin-top: 1rem !important;
   column-count: 2 !important;
+  -webkit-column-count: 2 !important;
+  -moz-column-count: 2 !important;
   column-gap: 0.8cm !important;
-  column-fill: auto;
+  -webkit-column-gap: 0.8cm !important;
+  -moz-column-gap: 0.8cm !important;
+  column-rule: 0.4pt solid #e0e0e0;
   text-align: justify;
   hyphens: auto;
   -webkit-hyphens: auto;
 }
 
 .prose p,
+.prose ul,
+.prose ol,
 .prose li,
 .prose blockquote {
   font-size: 10pt !important;
   line-height: 1.42 !important;
+  color: #000000 !important;
 }
 
 .prose p {
   orphans: 3;
   widows: 3;
-  margin-top: 0;
-  margin-bottom: 0.65em;
+  margin-top: 0 !important;
+  margin-bottom: 0.65em !important;
 }
 
 .prose h1,
@@ -105,15 +147,24 @@ main#content > article > header,
   color: #000000 !important;
   break-after: avoid;
   page-break-after: avoid;
-  margin-top: 1.1em;
-  margin-bottom: 0.4em;
+  margin-top: 1.1em !important;
+  margin-bottom: 0.4em !important;
   text-align: left;
   hyphens: none;
 }
 
+.prose h2 {
+  font-size: 13pt !important;
+}
+
+.prose h3 {
+  font-size: 11pt !important;
+}
+
 .prose figure,
 .prose pre,
-.prose blockquote {
+.prose blockquote,
+.prose .callout {
   break-inside: avoid;
   page-break-inside: avoid;
 }
@@ -136,7 +187,6 @@ main#content > article > header,
 .prose table,
 .prose section.footnotes,
 .prose [data-footnotes] {
-  display: block !important;
   column-span: all !important;
   -webkit-column-span: all !important;
   width: 100% !important;
@@ -167,6 +217,7 @@ main#content > article > header,
 
 .prose section.footnotes,
 .prose [data-footnotes] {
+  display: block !important;
   border-top: 0.75pt solid #000000 !important;
   padding-top: 0.4cm !important;
   font-size: 8.5pt !important;
@@ -181,7 +232,8 @@ main#content > article > header,
   line-height: 1.35 !important;
 }
 
-.data-footnote-backref {
+.footnote-backref,
+[data-footnote-backref] {
   display: none !important;
 }
 
