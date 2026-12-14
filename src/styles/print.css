@@ -1,4 +1,4 @@
-@media print {
+
   /* 1. Format de page et marges éditoriales (Lettre US) */
   @page {
     size: letter portrait;
@@ -229,4 +229,4 @@
   .prose a[href^="#"]::after {
     content: none !important;
   }
-}
+
