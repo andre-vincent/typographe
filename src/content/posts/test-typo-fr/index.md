@@ -18,13 +18,13 @@ L'apostrophe droite (`'`) est un héritage des machines à écrire. En typograph
 
 **Exemple brut :**
 ```text
-C'est l'arbre de l'étudiant qui grandit aujourd'hui...
+C'est l'arbre de l'étudiant qui grandit de 2' et 6" aujourd'hui...
 ```
 
 **Exemple corrigé :**
 <div class="typo-demo">
 
-C'est l'arbre de l'étudiant qui grandit aujourd'hui...
+C'est l'arbre de l'étudiant qui grandit de 2’ et 6" aujourd'hui...
 
 </div>
 
