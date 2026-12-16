@@ -1,0 +1,136 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: andre-vincent/typographe # À remplacer par votre-utilisateur/votre-depot
+  branch: main
+
+# Enregistrement des médias dans le dossier courant de l'article (co-localisation)
+media_folder: ""
+public_folder: ""
+
+# Formatage strict du frontmatter YAML
+output:
+  yaml:
+    quote: double
+
+# Déclaration réutilisable des champs d'un article
+x-post-fields: &post-fields
+  - label: "Titre"
+    name: "title"
+    widget: "string"
+    required: true
+
+  - label: "Extrait"
+    name: "excerpt"
+    widget: "text"
+    required: true
+
+  - label: "Catégorie"
+    name: "category"
+    widget: "select"
+    required: true
+    options:
+      - "Politique"
+      - "Éducation"
+      - "Économie"
+      - "Design Web"
+      - "Typographie"
+      - "Coups de gueule"
+      - "Notes de lecture"
+
+  - label: "Date de publication"
+    name: "date"
+    widget: "datetime"
+    format: "YYYY-MM-DD"
+    date_format: "YYYY-MM-DD"
+    time_format: false
+    required: true
+
+  - label: "Date de mise à jour"
+    name: "updatedDate"
+    widget: "datetime"
+    format: "YYYY-MM-DD"
+    date_format: "YYYY-MM-DD"
+    time_format: false
+    required: false
+
+  - label: "Auteur"
+    name: "author"
+    widget: "object"
+    required: true
+    fields:
+      - label: "Nom"
+        name: "name"
+        widget: "string"
+        required: true
+      - label: "Rôle"
+        name: "role"
+        widget: "string"
+        required: true
+
+  - label: "Image de couverture"
+    name: "cover"
+    widget: "object"
+    required: false
+    fields:
+      - label: "Fichier image"
+        name: "src"
+        widget: "image"
+        required: true
+      - label: "Texte alternatif (alt)"
+        name: "alt"
+        widget: "string"
+        required: true
+      - label: "Crédit (nom)"
+        name: "creditName"
+        widget: "string"
+        required: false
+      - label: "Crédit (URL)"
+        name: "creditUrl"
+        widget: "string"
+        required: false
+
+  - label: "Article à la une"
+    name: "featured"
+    widget: "boolean"
+    default: false
+    required: false
+
+  - label: "Brouillon"
+    name: "draft"
+    widget: "boolean"
+    default: false
+    required: false
+
+  - label: "Contenu"
+    name: "body"
+    widget: "markdown"
+    required: true
+
+collections:
+  - name: "posts_md"
+    label: "Articles (Markdown)"
+    label_singular: "Article (MD)"
+    folder: "src/content/posts"
+    path: "{{slug}}/index"
+    extension: "md"
+    format: "frontmatter"
+    create: true
+    slug: "{{slug}}"
+    media_folder: ""
+    public_folder: ""
+    fields: *post-fields
+
+  - name: "posts_mdx"
+    label: "Articles (MDX)"
+    label_singular: "Article (MDX)"
+    folder: "src/content/posts"
+    path: "{{slug}}/index"
+    extension: "mdx"
+    format: "frontmatter"
+    create: true
+    slug: "{{slug}}"
+    media_folder: ""
+    public_folder: ""
+    fields: *post-fields
