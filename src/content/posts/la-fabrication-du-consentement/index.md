@@ -89,7 +89,7 @@ Articulés dans une perspective matérialiste et critique, ces cadres théorique
 
 [^7]: Antonio Gramsci, *Cahiers de prison*, édition critique établie par Valentino Gerratana, Paris, Gallimard, 5 vol., 1978-1996 (en particulier les cahiers 10, 11 et 12 rédigés entre 1932 et 1935).
 
-[^8]: Sur la colonisation des temporalités sociales par les technologies numériques, voir Jonathan Martineau et Jonathan Durand Folco, « Paradoxe de l’accélération des rythmes de vie et capitalisme contemporain : les catégories sociales de temps à l’ère des technologies algorithmiques », *Politique et Sociétés*, vol. 42, n° 3, 2023, p. 11-37.
+[^8]: Sur la colonisation des temporalités sociales par les technologies numériques, voir Jonathan Martineau et Jonathan Durand Folco, « [Paradoxe de l’accélération des rythmes de vie et capitalisme contemporain : les catégories sociales de temps à l’ère des technologies algorithmiques](https://www.erudit.org/fr/revues/ps/2023-v42-n3-ps07420/1093290ar/) », *Politique et Sociétés*, vol. 42, n° 3, 2023, p. 11-37.
 
 [^9]: Louis Althusser, « Idéologie et appareils idéologiques d’État (Notes pour une recherche) », *La Pensée*, n° 151, juin 1970, p. 3-38, repris dans *Positions (1964-1975)*, Paris, Éditions sociales, 1976, p. 67-125.
 
