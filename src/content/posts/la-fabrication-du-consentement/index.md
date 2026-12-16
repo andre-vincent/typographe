@@ -10,6 +10,11 @@ date: 2026-12-11
 author:
   name: André Vincent
   role: Éditeur, typographe, enseignant, militant syndical et politique
+cover:
+  src: "./fabrication-consentement.jpg"
+  alt: "Illustration surréaliste inspirée de Salvador Dalí dans un paysage désertique côtier : à gauche, une presse d’imprimerie ancienne, un téléviseur et un poste de radio anciens laissent couler des journaux et une matière liquide qui se transforment en flux de code binaire ; à droite, des citoyens contemporains consultent leurs téléphones entourés d’icônes de réseaux sociaux sous trois immenses cerveaux électroniques montés sur de longues pattes filiformes et gravés des inscriptions « X », « f » et « IA »."
+  creditName: "De la presse, de la radio et de la télévision aux plateformes et à l’intelligence artificielle : la mutation de la fabrique du consentement mise en scène dans un paysage onirique inspiré de Salvador Dalí."
+  creditUrl: ""
 featured: false
 draft: false
 ---
