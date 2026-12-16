@@ -979,6 +979,8 @@
   font-family: system-ui, sans-serif;
   text-decoration: none;
   margin-left: 0.25em;
+  /* Épaississement optique sur l'axe horizontal uniquement (axe Y à 0) */
+  text-shadow: 0.025em 0 0 currentColor;
 }
 
 /* ==========================================================================
