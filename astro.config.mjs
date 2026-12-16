@@ -32,6 +32,13 @@ export default defineConfig({
     processor: unified({
       // Désactive les guillemets/tirets anglais par défaut d'Astro au profit de votre plugin français
       smartypants: false,
+      // Configuration des notes de bas de page (flèche monochrome et accessibilité FR)
+      remarkRehype: {
+        footnoteBackContent: "↑\uFE0E",
+        footnoteLabel: "Notes de bas de page",
+        footnoteBackLabel: (referenceIndex, rereferenceIndex) =>
+          `Retour à la référence ${referenceIndex + 1}${rereferenceIndex > 1 ? "-" + rereferenceIndex : ""}`,
+      },
       // Exécuté en premier pour traiter le texte brut avant les autres transformations
       remarkPlugins: [remarkFrenchTypography],
       rehypePlugins: [rehypeSlug],
