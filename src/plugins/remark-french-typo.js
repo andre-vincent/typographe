@@ -280,5 +280,33 @@ export function remarkFrenchTypography() {
         }
       }
     });
+        // 6. ESPACE FINE INSÉCABLE DEVANT LES APPELS DE NOTE ([^1] -> \u202F<sup>...</sup>)
+    // Justification web & WCAG : évite l'orphelinat en début de ligne et aère la zone tactile sur mobile/tablette
+    const footnoteInsertions = [];
+
+    visitParents(tree, 'footnoteReference', (node, ancestors) => {
+      const parent = ancestors.at(-1);
+      if (!parent || !Array.isArray(parent.children)) return;
+
+      const index = parent.children.indexOf(node);
+      if (index <= 0) return;
+
+      const prevSibling = parent.children[index - 1];
+
+      if (prevSibling.type === 'text') {
+        // Remplace toute espace existante (normale, insécable, fine) en fin de texte par \u202F,
+        // ou l'ajoute s'il n'y en a pas
+        prevSibling.value = prevSibling.value.replace(/[\s\u00A0\u202F]*$/, '\u202F');
+      } else {
+        // Si l'appel de note suit immédiatement une balise en ligne (*italique*[^1], **gras**[^1], »[^1], etc.)
+        footnoteInsertions.push({ parent, index });
+      }
+    });
+
+    // Insertion différée (en ordre inverse pour préserver les index)
+    for (let i = footnoteInsertions.length - 1; i >= 0; i--) {
+      const { parent, index } = footnoteInsertions[i];
+      parent.children.splice(index, 0, { type: 'text', value: '\u202F' });
+    }
   };
 }
