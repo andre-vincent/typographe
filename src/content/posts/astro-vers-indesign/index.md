@@ -1,7 +1,7 @@
 ---
 title: "Exporter un site Astro (SSG) vers Adobe InDesign avec Pandoc"
 excerpt: "Comment intégrer Pandoc dans une chaîne éditoriale Astro pour convertir des articles Markdown ou HTML en fichiers ICML exploitables dans InDesign."
-category: "Web Design"
+category: "Design Web"
 date: 2026-12-17
 author:
   name: "André Vincent"
