@@ -4,8 +4,8 @@ excerpt: "À l’été 2026, l’inscription du collectif italien Autistici/Inve
 date: 2026-12-16
 category: Design Web
 author:
-  name: Camille
-  role: Rédaction assistée par IA et sources vérifiées par l’éditeur.
+  name: André Vincent
+  role: Typographe, enseignant et militant syndical et politique.
 featured: false
 draft: false
 ---
