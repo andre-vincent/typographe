@@ -2,7 +2,7 @@
 title: "Souveraineté numérique : quand Washington tire la plogue"
 excerpt: "À l’été 2026, l’inscription du collectif italien Autistici/Inventati sur la liste américaine des sanctions antiterroristes a entraîné le verrouillage mondial de son nom de domaine et l’asphyxie de ses comptes bancaires, mettant hors ligne des milliers de sites indépendants sans décision de justice européenne."
 date: 2026-12-16
-category: Web Design
+category: Design Web
 author:
   name: Camille
   role: Rédaction assistée par IA et sources vérifiées par l’éditeur.
