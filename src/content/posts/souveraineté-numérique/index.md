@@ -1,11 +1,13 @@
 ---
 title: "Souveraineté numérique : quand Washington tire la plogue"
-excerpt: "L’affaire Autistici/Inventati et l’extraterritorialité numérique. À l’été 2026, l’inscription du collectif italien Autistici/Inventati sur la liste américaine des sanctions antiterroristes a entraîné le verrouillage mondial de son nom de domaine et l’asphyxie de ses comptes bancaires, mettant hors ligne des milliers de sites indépendants sans décision de justice européenne."
+excerpt: "À l’été 2026, l’inscription du collectif italien Autistici/Inventati sur la liste américaine des sanctions antiterroristes a entraîné le verrouillage mondial de son nom de domaine et l’asphyxie de ses comptes bancaires, mettant hors ligne des milliers de sites indépendants sans décision de justice européenne."
 date: 2026-12-16
 category: Web Design
 author:
   name: Camille
   role: Rédaction assistée par IA et sources vérifiées par l’éditeur.
+featured: false
+draft: false
 ---
 
 À l’été 2026, la disparition du collectif italien Autistici/Inventati (A/I) a illustré avec une netteté brutale la souveraineté asymétrique qui régit l’architecture d’Internet. Fondé en 2001 dans le sillage des mobilisations altermondialistes de Gênes, cet hébergeur militant et autogéré offrait gratuitement des services numériques d’autodéfense — messageries chiffrées, listes de diffusion et blogs via la plateforme *Noblogs* — à quelque 1 500 sites web, 10 000 carnets en ligne, 5 500 listes de courriels et 16 000 boîtes électroniques[^1]. Parmi cette galaxie figuraient de nombreux mouvements sociaux européens, des médias indépendants, des collectifs antifascistes ainsi que des réseaux de solidarité avec la Palestine.
