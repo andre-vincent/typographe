@@ -11,7 +11,7 @@ cover:
   alt: "Illustration de style gravure montrant la conversion d’un texte structuré en Markdown vers une grille typographique InDesign."
   creditName: "Illustration générée par IA"
 featured: false
-draft: false
+draft: true
 ---
 
 Publier simultanément sur le Web et sur papier reste un défi classique de l’édition contemporaine. Avec un générateur de sites statiques comme **Astro**, les textes sont rédigés en Markdown ou en MDX, structurés par des schémas stricts et enrichis automatiquement au moment de la compilation. Mais lorsqu’il s’agit de basculer ces mêmes contenus vers **Adobe InDesign** pour concevoir un livre, une revue ou un cahier imprimé, le copier-coller manuel devient vite ingérable.
