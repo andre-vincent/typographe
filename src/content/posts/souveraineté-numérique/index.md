@@ -7,7 +7,7 @@ author:
   name: André Vincent
   role: Typographe, enseignant et militant syndical et politique.
 featured: false
-draft: false
+draft: true
 ---
 
 À l’été 2026, la disparition du collectif italien Autistici/Inventati (A/I) a illustré avec une netteté brutale la souveraineté asymétrique qui régit l’architecture d’Internet. Fondé en 2001 dans le sillage des mobilisations altermondialistes de Gênes, cet hébergeur militant et autogéré offrait gratuitement des services numériques d’autodéfense — messageries chiffrées, listes de diffusion et blogs via la plateforme *Noblogs* — à quelque 1 500 sites web, 10 000 carnets en ligne, 5 500 listes de courriels et 16 000 boîtes électroniques[^1]. Parmi cette galaxie figuraient de nombreux mouvements sociaux européens, des médias indépendants, des collectifs antifascistes ainsi que des réseaux de solidarité avec la Palestine.
