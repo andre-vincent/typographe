@@ -1,10 +1,6 @@
 ---
 title: Le mouvement syndical face au réarmement de l’ère Carney 
-excerpt: >-
-  Entre résistance sociale et compromissions. Analyse critique des positions des
-  centrales et syndicats du Québec et du Canada face à la militarisation de
-  l’économie canadienne, aux mobilisations citoyennes et aux contradictions des
-  fonds de travailleurs.
+excerpt: Entre résistance sociale et compromissions. Analyse critique des positions des centrales et syndicats du Québec et du Canada face à la militarisation de l’économie canadienne, aux mobilisations citoyennes et aux contradictions des fonds de travailleurs.
 category: Politique
 date: 2026-11-29
 updatedDate: 2026-11-29
