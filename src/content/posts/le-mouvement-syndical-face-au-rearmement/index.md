@@ -8,7 +8,7 @@ author:
   name: André Vincent
   role: Webmestre de ce site. Typographe et militant syndical et politique.
 featured: false
-draft: true
+draft: false
 ---
 > Article en construction. Titre non définitif. Vérification des liens dans les notes de bas page (pointer vers l’article spécifique plutôt que la page d’accueil du site).
 >
