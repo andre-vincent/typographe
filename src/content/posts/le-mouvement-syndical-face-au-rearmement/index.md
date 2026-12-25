@@ -7,6 +7,10 @@ updatedDate: 2026-11-29
 author:
   name: André Vincent
   role: Webmestre de ce site. Typographe et militant syndical et politique.
+cover:
+  src: "./cover.jpg"
+  alt: "Illustration de style gravure montrant une balance centrale fracturée opposant, à gauche, des travailleuses et travailleurs devant des logements sociaux et un hôpital avec une colombe et une feuille d'érable rouge, et à droite, des usines d'armement, des avions de chasse, un drone, un cerveau électronique et des missiles faisant pencher le plateau."
+  creditName: "Entre défense des services publics et engrenage militaro-industriel : les dilemmes du syndicalisme québécois et canadien face au virage militaire d'Ottawa."
 featured: false
 draft: false
 ---
