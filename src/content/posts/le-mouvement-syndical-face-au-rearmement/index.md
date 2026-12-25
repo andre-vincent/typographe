@@ -5,8 +5,8 @@ category: Politique
 date: 2026-11-29
 updatedDate: 2026-12-24
 author:
-  name: André Vincent
-  role: Webmestre de ce site. Typographe et militant syndical et politique.
+  name: André Vincent et Ghislaine Raymond
+  role: Membres du Collectif d’analyse politique (Nouveaux Cahiers du socialisme). Militante et militant syndical et politique de longue date.
 cover:
   src: "./le-mouvement-syndical-face-au-rearmement.jpg"
   alt: "Illustration de style gravure montrant une balance centrale fracturée opposant, à gauche, des travailleuses et travailleurs devant des logements sociaux et un hôpital avec une colombe et une feuille d'érable rouge, et à droite, des usines d'armement, des avions de chasse, un drone, un cerveau électronique et des missiles faisant pencher le plateau."
